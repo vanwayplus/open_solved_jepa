@@ -1,6 +1,7 @@
 {
-  "title": "Forensic Analysis: Why 10-Shot (57.5%) Outperformed 20-Shot (51.7%) on 40-Task LIBERO",
-  "summary": "Both runs used a fixed 2,200-step budget (batch_size=128) with the official SADL BatchNorm1d projector. Under 20-shot (800 heterogeneous demos), a single BatchNorm1d channel spiked 10x in running_var near step 2000 as cosine LR approached zero, creating a dominant outlier direction that collapsed eval-mode feature effective rank (38.3 -> 2.11) and diluted temporal delta SNR by 9.8x.",
+  "title": "Hypothesis summary: 10-shot (57.5%) and 20-shot (51.7%) on 40-task LIBERO",
+  "audit_status": "Summary-level hypothesis, not an established cause. No per-channel history, checkpoints, training logs, repeat seeds, or intervention are shipped. See docs/WHAT_THIS_REPO_DOES.md.",
+  "summary": "The archived runs report 69/120 successes for 10-shot and 62/120 for 20-shot at a fixed 2,200-step budget. This summary associates the lower 20-shot eval rank and lower temporal-delta energy ratio with a larger BatchNorm running-variance maximum. It does not establish that the maximum caused the score gap or that changing the normalization would fix it.",
   "comparison": {
     "v0_20shot": {
       "train_demos_per_task": 20,
@@ -38,5 +39,5 @@
     },
     "per_task_ties": 19
   },
-  "takeaway": "Replacing SADL's BatchNorm1d projector with LayerNorm/RMSNorm (or EMA weights) and scaling gradient steps proportionally with dataset size avoids late-training BN outlier spikes under 40-task multi-scene heterogeneity."
+  "takeaway": "Untested follow-up hypothesis: compare normalization variants or EMA weights with repeat seeds, matched training budgets, per-channel history, and checkpoints. The current repository cannot show that any of these changes removes a BatchNorm outlier or closes the success gap."
 }

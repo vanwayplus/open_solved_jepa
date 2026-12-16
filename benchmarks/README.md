@@ -1,72 +1,61 @@
 # `open_solved_jepa` Benchmark Suite & Leaderboard
 
-Standalone, JSON-backed benchmark archive comparing the **Leaked Original Specs**, our **Reconstructed `V0` (`src/`)**, and **Published Paper Baselines** across all **40 official `LIBERO` tasks (`20-shot` & `10-shot`)**, unseen counterfactual language evaluation, and the 3-camera bimanual clutter stress test.
+JSON-backed archive of the reconstructed `V0` (`src/`), uncited literature reference values, and reported results for 40 LIBERO tasks, offline language checks, and a bimanual clutter test.
 
-Every JSON in this directory is directly reproducible by a script in [`src/`](../src/). Machine-readable summary: [`leaderboard.json`](leaderboard.json).
+These files are aggregate summaries, not raw run logs. No data, checkpoints, or training histories are shipped, and not every JSON has a generator in `src/`. Four [`results/`](../results/) files are byte-identical mirrors. Run `python scripts/verify_claims.py` from the repository root to recompute the archived arithmetic and local links. See [What this repo does](../docs/WHAT_THIS_REPO_DOES.md) for the evidence limits. Machine-readable summary: [`leaderboard.json`](leaderboard.json).
 
 ---
 
-## 1. Spec-by-Spec Replication Table (`Leaked Original` vs. `Our V0 Reproduction`)
+## 1. Reported spec comparison
 
 | Spec / Module | Leaked Original Reference *(unpublished)* | **Our `V0` Reproduction** (`src/`) |
 | --- | --- | --- |
-| **Parameters** | `~18M` | **`15.29M`** trainable *(10.28M active at inference)* |
-| **Closed-Loop Latency (H200)** | `~2 ms` (`~500 Hz`) | **`1.83 ms`** eager (`545 Hz`) / **`0.48 ms`** CUDA Graph |
+| **Parameters** | `~18M` | Static audit agrees with about `15.29M` gradient-receiving and `10.28M` inference-executed in `platonic_intact`; no tracked counter produces these values |
+| **Planner latency** | `~2 ms` (`~500 Hz`) | Saved 20-shot planner means are `32.7–35.5 ms`; the stored 10-shot Platonic run is `3.7–4.1 ms`. The earlier `1.83 ms` and `0.48 ms` values have no generator, and no CUDA Graph path exists in `src/` |
 | **Visual Backbone** | Small pure-VA visual encoder | `ResNet-18 + SpatialSoftmax` (dual-cam + proprio) |
-| **Language Alignment** | `siglip_cka_delta_hybrid` (`val_cos ≈ 0.73`) | **`val_cos = 0.738`**, `Linear CKA = 0.723`, `R@1 = 91.9%` (`100%` Goal) |
+| **Language Alignment** | `siglip_cka_delta_hybrid` (`val_cos ≈ 0.73`) | Archived: `val_cos = 0.738`, `Linear CKA = 0.723`, 10-way within-suite `R@1 = 91.9%` (`100%` Goal) |
 | **Action Head** | Single-pass zero-search deterministic MLP (`INTACT`) | **Official `INTACT` `IntentActionActor`** *(direct import from `zju3dv/SADL`, 4-slot MLP)* |
 
 ---
 
-## 2. Benchmark Suites & Raw JSON Index
+## 2. Benchmark suites and archived JSON index
 
 ### Suite 01 — Official 40-Task `LIBERO` (`01_libero_40/`)
-- [`published_baselines.json`](01_libero_40/published_baselines.json) — Published literature baselines (`OpenVLA-OFT`, `π0`, `OpenVLA`, `Octo`, `Diffusion Policy`)
+- [`published_baselines.json`](01_libero_40/published_baselines.json) — Uncited reference values (`OpenVLA-OFT`, `π0`, `OpenVLA`, `Octo`, `Diffusion Policy`)
 - [`v0_20shot_closedloop.json`](01_libero_40/v0_20shot_closedloop.json) — `V0` + `Visual-Goal INTACT` + `Static Frame Align` (20 demos/task, 360 rollouts)
 - [`v0_10shot_closedloop.json`](01_libero_40/v0_10shot_closedloop.json) — **`10-Shot` Few-Shot `V0`** (ONLY 10 demos/task, 120 rollouts, same 2,200 steps)
-- [`shot_ablation_bn_forensics.json`](01_libero_40/shot_ablation_bn_forensics.json) — Checkpoint-level forensic diagnosis of why 10-shot (`57.5%`) outperformed 20-shot (`51.7%`)
+- [`shot_ablation_bn_forensics.json`](01_libero_40/shot_ablation_bn_forensics.json) — Summary-level hypothesis for the one-run score gap between 10-shot (`57.5%`) and 20-shot (`51.7%`)
 
-| Model / Protocol | Train Demos/Task | Params | Latency | `Spatial` | `Object` | `Goal` | `LIBERO-10` | **40-Task Avg** |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `OpenVLA-OFT` *(paper ref)* | Full (50) | 7B | ~30 ms | 97.5% | 98.1% | 96.8% | 96.0% | **97.1%** |
-| `π0 / π0.5` *(paper ref)* | Full (50) | ~3B | ~60 ms | ~96%+ | ~97%+ | ~95%+ | ~94%+ | **~95.5%+** |
-| `OpenVLA-7B` *(paper ref)* | Full (50) | 7B | ~150 ms | 84.7% | 88.4% | 79.2% | 53.7% | **76.5%** |
-| `Octo-93M` *(paper ref)* | Full (50) | 93M | ~20 ms | 78.9% | 85.7% | 84.6% | 51.1% | **75.1%** |
-| `Diffusion Policy` *(paper ref)* | Full (50) | ~25M | ~50 ms | 78.2% | 85.6% | 74.0% | 48.5% | **71.6%** |
-| **`V0` (`Platonic INTACT`, 20-shot)** | **20-shot** | `15.29M` | **`1.83 ms`** | **63.3%** | **73.3%** | 53.3% | **16.7%** | **51.7%** |
-| **`V0` (`Platonic INTACT`, 10-shot)** | **10-shot** *(few-shot)* | `15.29M` | **`1.83 ms`** | **70.0%** | **73.3%** | **66.7%** | **20.0%** | **57.5%** |
-| `Visual-Goal INTACT` *(25-step image oracle)* | 20-shot | `12.46M` | ~1.8 ms | 40.0% | 40.0% | 56.7% | 16.7% | 38.3% |
-| `Static Frame/Endpoint Align` *(ablation)* | 20-shot | `13.51M` | ~1.8 ms | 36.7% | 6.7% | 20.0% | 6.7% | 17.5% |
+| Model / Protocol | Train Demos/Task | `Spatial` | `Object` | `Goal` | `LIBERO-10` | **40-Task Avg** |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `OpenVLA-OFT` *(uncited reference)* | Full (50) | 97.5% | 98.1% | 96.8% | 96.0% | **97.1%** |
+| `π0 / π0.5` *(uncited reference)* | Full (50) | 96.0% | 97.0% | 95.0% | 94.0% | **95.5%** |
+| `OpenVLA-7B` *(uncited reference)* | Full (50) | 84.7% | 88.4% | 79.2% | 53.7% | **76.5%** |
+| `Octo-93M` *(uncited reference)* | Full (50) | 78.9% | 85.7% | 84.6% | 51.1% | **75.1%** |
+| `Diffusion Policy` *(uncited reference)* | Full (50) | 78.2% | 85.6% | 74.0% | 48.5% | **71.6%** |
+| **`V0` (`Platonic INTACT`, 20-shot)** | **20-shot** | **63.3%** | **73.3%** | 53.3% | **16.7%** | **51.7%** |
+| **`V0` (`Platonic INTACT`, 10-shot)** | **10-shot** *(few-shot)* | **70.0%** | **73.3%** | **66.7%** | **20.0%** | **57.5%** |
+| `Visual-Goal INTACT` *(25-step image oracle)* | 20-shot | 40.0% | 40.0% | 56.7% | 16.7% | 38.3% |
+| `Static Frame/Endpoint Align` *(ablation)* | 20-shot | 36.7% | 6.7% | 20.0% | 6.7% | 17.5% |
 
-#### Why Did 10-Shot (`57.5%`) Outperform 20-Shot (`51.7%`)? (`BatchNorm1d` Forensic Finding)
+The `V0` rows recompute from the archived task records: 30 episodes per suite, 120 per model, 360 across the three 20-shot modes. The reference rows have no citations, run metadata, seeds, or shared protocol in this repository. The models also differ in training budgets and architecture, so the table does not support a protocol-matched ranking. The `frame_align` recipe uses different regularizer and loss weights from `platonic_intact`, so the `2.95x` ratio is not a one-factor ablation.
 
-Inspecting both saved checkpoints ([`shot_ablation_bn_forensics.json`](01_libero_40/shot_ablation_bn_forensics.json)) reveals a subtle multi-task failure mode in the official `SADL` `BatchNorm1d` projector rather than "more data hurting":
+#### Why did the 10-shot score exceed the 20-shot score?
 
-| Diagnostic Metric | `20-shot` (800 eps, 2,200 steps) | `10-shot` (400 eps, 2,200 steps) |
-| --- | :---: | :---: |
-| Per-Task Head-to-Head Wins (40 tasks) | **11 wins** (19 tied, 62/120 eps) | 10 wins (19 tied, **69/120 eps**) |
-| Projector Output Weight Effective Rank | `234.6 / 256` *(weights intact)* | `239.0 / 256` |
-| Projector Weight Top-5 Singular Values | **`[2.61, 1.55, 1.48, 1.43, 1.41]`** *(1 outlier spike)* | **`[1.39, 1.33, 1.29, 1.28, 1.27]`** *(flat)* |
-| `BatchNorm1d` `running_var` (med / max) | `0.024` / **`0.243` (`10×` spike!)** | `0.039` / **`0.064`** *(stable)* |
-| Step 1500 → 2000 `loss_fwd` / `train_cka` | `0.0248 → 0.0388` / `0.789 → 0.708` | `0.0225 → 0.0223` / `0.777 → 0.850` |
-| Eval Feature `Z` Eff. Rank / Δz Energy Ratio | `2.11` / `0.0092` | **`38.3` (`18×`)** / **`0.0899` (`9.8×` SNR)** |
+The archived runs contain 69 successes out of 120 for 10-shot and 62 for 20-shot. The 10-shot run wins 10 tasks, the 20-shot run wins 11, and 19 tie. [`shot_ablation_bn_forensics.json`](01_libero_40/shot_ablation_bn_forensics.json) stores one summary per budget and attributes the gap to a BatchNorm running-variance spike. It contains no per-channel history, seed repeats, intervention, logs, or checkpoints. The cause and the proposed LayerNorm or EMA fix remain untested hypotheses.
 
-1. **Late-Training `BatchNorm1d` Single-Channel Spike**: Under 40-task multi-scene heterogeneity (800 demos), 1 of 256 channels in `SADL`'s `BatchNorm1d` projector spiked `10×` in `running_var` around step 2,000 when cosine LR had already decayed to `1.3e-5`. In `eval()` mode, that single static outlier direction dominated feature variance—collapsing Shannon effective rank to `2.11` and diluting frame-to-frame Δz signal energy (`||Δz||² / ||z||²`) by `9.8×`.
-2. **Equal Steps (`2,200`) = 2× Epochs + Small-Sample Eval Variance**: 10-shot ran 2× more epochs over fewer, lower-variance trajectories (`mae_local: 0.0285` vs `0.0313`), avoiding the BN spike. Across all 40 tasks, 20-shot actually won 11 tasks vs. 10 for 10-shot (19 tied), with a 7-episode swing over 120 rollouts.
-3. **Practical Fix**: Replacing `SADL`'s `BatchNorm1d` projector with `LayerNorm` / `RMSNorm` (or EMA weights) and scaling steps with dataset size eliminates this multi-task BN instability.
-
-### Suite 02 — Unseen Counterfactual Language & Live Demos (`02_unseen_language/`)
-- [`v0_unseen_verb_adverb.json`](02_unseen_language/v0_unseen_verb_adverb.json) — Cross-modal alignment (`val_cos = 0.738`, `CKA = 0.723`), `R@1` (`100%` on `LIBERO-Goal`), 180-pair counterfactual reversal (`66.7%` overall, `0%` on `Open/Close`)
-- [`v0_live_demos.json`](02_unseen_language/v0_live_demos.json) — Pixel-identical room 3-branching (`L1 = 0.000`), `4.39x` unseen adverb speed scaling (`2.04 → 8.95 cm/s`), live `Push → Pull` reversal
+### Suite 02 — Offline language checks and recorded demos (`02_unseen_language/`)
+- [`v0_unseen_verb_adverb.json`](02_unseen_language/v0_unseen_verb_adverb.json) — Archived tangent cosine `0.738`, linear CKA `0.723`, 10-way within-suite R@1 `91.9%` (`100%` Goal), and 120 of 180 motor-reversal probes. The reversal candidate pool includes training episodes and its lexical axes are fitted from labeled opposite-verb templates; the metric is offline action direction, not closed-loop success. Open/Close is 0 of 30.
+- [`v0_live_demos.json`](02_unseen_language/v0_live_demos.json) — Two of three same-room branches succeed. A separate three-prompt demo records `2.04`, `3.57`, and `8.95 cm/s`; only the fastest run succeeds, so `4.39x` is exploratory. The systematic adverb check is 26 of 160 trials (16.25%) with a mean fast/slow motor ratio of 0.997.
 
 ### Suite 03 — Bimanual Handoff & Clutter Stress Test (`03_bimanual_stress_test/`)
-- [`bimanual_yank_clutter.json`](03_bimanual_stress_test/bimanual_yank_clutter.json) — 3-camera 14-DoF bimanual red-block handoff (`Clean 40%`, `Mid-Air Yank 30%`, `Duplicate Red Distractors 0.0%`, reproducible via `src/bimanual_handoff.py`)
+- [`bimanual_yank_clutter.json`](03_bimanual_stress_test/bimanual_yank_clutter.json) — Three aggregate rates for a 3-camera red-block handoff: clean `0.4`, scripted perturbation `0.3`, and duplicate blocks `0.0`. The script averages ten runs per condition but this file has no per-seed rows, logs, or checkpoints. The perturbation is a pose constraint, and the success check does not verify a handoff or release.
 
 ---
 
 ## 3. Submitting Future Iterations
 
 To benchmark a new architecture or improvement against `V0` and published `LIBERO` baselines, add your evaluation JSON under `01_libero_40/` and append an entry to [`leaderboard.json`](leaderboard.json) with:
-1. Trainable & frozen parameter counts (`params_trainable_m`, `params_frozen_vision_m`);
-2. Isolated single-GPU closed-loop latency (`isolated_gpu_latency_eager_ms`);
-3. Exact per-suite closed-loop success rates across all 4 official `LIBERO` suites (`20-shot` and/or `10-shot`) plus reproducible training/eval commands.
+1. Parameter counts and the command that produces them;
+2. A timing protocol with hardware, what the timer includes, and variance;
+3. Exact per-suite success rates, seeds, per-episode rows, checkpoints, and reproducible training and evaluation commands.

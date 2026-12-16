@@ -714,35 +714,51 @@
         </div>
       </div>
 
+      <!-- Repository audit banner -->
+      <div class="disclaimer-banner" style="border-color:#b7791f;">
+        <div class="lang-en">
+          <strong>Audited evidence status (2026-12-15, commit <code>fe5a803</code>).</strong>
+          The repository ships aggregate JSON, source, and media. It ships no training data, checkpoints, raw run logs, tests, or third-party SADL checkout, so the results below are author-reported archives and were not independently rerun.
+          Stored planner means are about <strong>34.4 ms</strong> for the 20-shot run and <strong>3.9 ms</strong> for the 10-shot run. No shipped code produces 1.83 ms or 0.48 ms or uses CUDA graphs. The systematic adverb check reports <strong>16.25%</strong> scaling accuracy and a <strong>0.997</strong> motor ratio. The 4.39x figure comes from one task with three prompts, and only the fastest run succeeds. The 66.7% reversal result includes training candidates, uses lexical axes fitted from labeled opposite-verb templates, and measures offline predicted-action direction. The bimanual JSON stores three rates with no per-seed rows.
+          Read <a href="https://github.com/vanwayplus/open_solved_jepa/blob/main/docs/WHAT_THIS_REPO_DOES.md" target="_blank" rel="noopener">What this repo does, and what its evidence supports</a> and run <code>python scripts/verify_claims.py</code> for the archived arithmetic and local links.
+        </div>
+        <div class="lang-zh">
+          <strong>审计状态（2026-12-15，提交 <code>fe5a803</code>）。</strong>
+          仓库提供的是聚合 JSON、源码和媒体，没有训练数据、权重、原始运行日志、测试或第三方 SADL 代码，所以下面这些数字是作者报告的归档结果，未经过独立重跑。
+          归档的规划耗时约为 <strong>34.4 毫秒</strong>（20-shot）和 <strong>3.9 毫秒</strong>（10-shot）；没有代码生成 1.83 毫秒或 0.48 毫秒，也没有 CUDA Graph 实现。系统性离线副词检查的缩放准确率是 <strong>16.25%</strong>，快速与慢速的电机速度比是 <strong>0.997</strong>；4.39 倍来自单任务三条提示，其中只有最快的一条成功。66.7% 的反转结果包含训练状态，词轴由带标签的反义词模板拟合，衡量的是离线预测动作方向。双臂 JSON 只有三个比率，没有逐种子记录。
+          请以 <a href="https://github.com/vanwayplus/open_solved_jepa/blob/main/docs/WHAT_THIS_REPO_DOES.md" target="_blank" rel="noopener">这个仓库实际做什么，以及证据支持什么</a> 为准，并运行 <code>python scripts/verify_claims.py</code> 检查归档算术与本地链接。
+        </div>
+      </div>
+
       <!-- 4 Headline Metrics -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-num green">51.7% <span style="font-size:0.95rem;color:var(--text-muted);">vs 17.5%</span></div>
           <div class="kpi-label lang-en">40-Task LIBERO Closed-Loop SR</div>
           <div class="kpi-label lang-zh">40 任务 3D 闭环总成功率</div>
-          <div class="kpi-sub lang-en">2.95× over static SigLIP frame alignment (2,200 steps)</div>
-          <div class="kpi-sub lang-zh">静态画面对齐的 2.95 倍（仅单卡训 2,200 步）</div>
+          <div class="kpi-sub lang-en">2.95× over a different static-alignment recipe; not a one-factor ablation</div>
+          <div class="kpi-sub lang-zh">相对另一套静态对齐训练配方的 2.95 倍；不是单变量消融</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-num blue">0.738 <span style="font-size:0.95rem;color:var(--text-muted);">val_cos</span></div>
-          <div class="kpi-label lang-en">Held-Out Tangent Alignment</div>
-          <div class="kpi-label lang-zh">未见轨迹切向量余弦对齐度</div>
-          <div class="kpi-sub lang-en">Matches leaked 0.73 ref · Linear CKA = 0.723 · R@1 = 100%</div>
-          <div class="kpi-sub lang-zh">精准复现原图 0.73 · Linear CKA = 0.723 · 检索 R@1 = 100%</div>
+          <div class="kpi-label lang-en">Validation Tangent Alignment</div>
+          <div class="kpi-label lang-zh">验证集切向量余弦对齐度</div>
+          <div class="kpi-sub lang-en">Linear CKA = 0.723 · overall 10-way R@1 = 91.9% · Goal R@1 = 100%</div>
+          <div class="kpi-sub lang-zh">Linear CKA = 0.723 · 总体套件内 10 选 1 R@1 = 91.9% · Goal = 100%</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-num purple">4.39× <span style="font-size:0.95rem;color:var(--text-muted);">~1.8 ms</span></div>
-          <div class="kpi-label lang-en">Zero-Shot Speed &amp; Reflex</div>
-          <div class="kpi-label lang-zh">零样本口语调速与 2ms 反射</div>
-          <div class="kpi-sub lang-en">2.04 → 8.95 cm/s unseen adverbs · 100% Push/Pull flip</div>
-          <div class="kpi-sub lang-zh">未见副词速度拉开 4.39 倍 · 推/拉零样本反转 100%</div>
+          <div class="kpi-num purple">16.25% <span style="font-size:0.95rem;color:var(--text-muted);">offline scaling</span></div>
+          <div class="kpi-label lang-en">Systematic Adverb Check</div>
+          <div class="kpi-label lang-zh">离线副词缩放检查</div>
+          <div class="kpi-sub lang-en">26/160 checks · motor ratio 0.997 · 4.39× demo: only fastest run succeeds</div>
+          <div class="kpi-sub lang-zh">26/160 次通过 · 电机速度比 0.997 · 4.39 倍演示仅快速组成功</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-num red">16.7% / 0%</div>
           <div class="kpi-label lang-en">Exposed Hard Bottlenecks</div>
           <div class="kpi-label lang-zh">压力测试暴露的硬伤边界</div>
-          <div class="kpi-sub lang-en">16.7% on multi-step LIBERO-10 · 0% with 2 distractor blocks</div>
-          <div class="kpi-sub lang-zh">长程两步任务跌至 16.7% · 白桌多丢俩红块当场 0%</div>
+          <div class="kpi-sub lang-en">Saved scores: 16.7% LIBERO-10 · 0.0 bimanual with distractors · causes untested</div>
+          <div class="kpi-sub lang-zh">归档分数：LIBERO-10 16.7% · 双臂加干扰物 0.0；原因未验证</div>
         </div>
       </div>
 
@@ -753,10 +769,10 @@
           <span class="lang-zh">一句话审计结论（去魅版）</span>
         </div>
         <div class="lang-en">
-          Strip away the viral <em>“I solved JEPA / non-black-box True Intelligence”</em> hype and you find a <strong>genuinely clean, lightweight 75/100 architectural idea</strong>: keep the physical JEPA state manifold \(\mathcal{M}_z\) completely untouched by language, and align decomposed <code>SigLIP</code> text vectors solely to the <strong>physical state displacement \(\Delta z_t = z_{t+\tau} - z_t \in T_{z_t}\mathcal{M}_z\)</strong> feeding a zero-search 2 ms inverse-dynamics actor. It cleanly beats static frame-text alignment by <strong>2.95×</strong> and unlocks zero-shot velocity scaling and verb reversal—yet remains a <strong>memoryless local vector field</strong> that collapses on multi-subgoal tasks (<code>16.7%</code>) and multi-instance visual clutter (<code>0.0%</code>).
+          The repo implements an unofficial small visuomotor policy. It encodes two camera views and proprioception into a latent state, predicts a language-conditioned latent displacement from frozen <code>SigLIP</code> features, and emits a 5×7 action chunk through the imported SADL action head. Archived JSON reports <strong>51.7%</strong> macro success at 20 demos per task and <strong>57.5%</strong> at 10, against <strong>17.5%</strong> for a different static-alignment recipe. Those recipes use different regularizer and loss weights, so this is not a one-factor ablation. The systematic offline adverb check reports <strong>16.25%</strong> accuracy and a <strong>0.997</strong> motor ratio. The 4.39× figure comes from one task with three prompts, and slow and steady fail. The 1.83 ms and CUDA Graph claims have no code path; stored planner means are about <strong>34.4 ms</strong> (20-shot) and <strong>3.9 ms</strong> (10-shot). No checkpoints, raw rows, or run logs ship, so these remain author-reported aggregates.
         </div>
         <div class="lang-zh">
-          剥掉社交媒体上 <em>“我彻底解决了 JEPA / 非黑盒真智能”</em> 的夸张包装，底层其实是一个<strong>非常干净、讨巧的 75 分工程好点子</strong>：<strong>让底层视觉-动作 JEPA 流形 \(\mathcal{M}_z\) 完全不碰文本（避免静态名词污染导致坍塌），只把正交拆解后的文本向量通过 CKA 对齐到“下一帧减当前帧”的物理状态变化量 \(\Delta z_t = z_{t+\tau} - z_t\) 上</strong>，再接 2ms 免搜索动作头直出电机动作。实测在 40 个 LIBERO 任务上确实比静态帧对齐高出近 <strong>3 倍</strong>，同房间三分支、口语调速、半空追抓换手都能跑通；但它依然是个<strong>没有记忆的局部向量场</strong>——一遇到两步长程任务就跌到 <code>16.7%</code>，双臂白桌多丢两个一样的红块更是当场 <code>0.0%</code>。
+          这个仓库实现了非官方的轻量视觉-动作策略：把两路相机图像和本体状态编码成潜变量，用冻结的 <code>SigLIP</code> 特征预测语言条件下的潜变量位移，再通过导入的 SADL 动作头输出 5×7 动作块。归档 JSON 报告每任务 20 条演示时宏平均成功率 <strong>51.7%</strong>，10 条时 <strong>57.5%</strong>，另一套静态对齐训练配方是 <strong>17.5%</strong>。两套配方的正则权重和损失权重不同，所以这不是单变量消融。系统性离线副词检查准确率为 <strong>16.25%</strong>，快速与慢速的电机速度比为 <strong>0.997</strong>；4.39 倍只来自单任务三条提示，其中慢速和常速都失败。1.83 毫秒和 CUDA Graph 没有对应实现，归档规划耗时约为 <strong>34.4 毫秒</strong>（20-shot）和 <strong>3.9 毫秒</strong>（10-shot）。仓库不包含权重、逐回合日志或原始运行记录，这些仍是作者报告的聚合结果。
         </div>
       </div>
 
@@ -769,10 +785,10 @@
         <span class="lang-zh">0. 原版规格 1:1 对齐表 &amp; 公认 40 任务 <code>LIBERO</code> 学术界总榜</span>
       </h2>
       <p class="section-lead lang-en">
-        Our reproduction matches the leaked lightweight budget (<code>15.29M</code> trainable / <code>1.83 ms</code> eager, <code>0.48 ms</code> CUDA Graph) and is benchmarked across all 4 official <code>LIBERO</code> suites (both <strong>20-shot</strong> and <strong>10-shot</strong>) alongside published paper baselines. All reproducible JSONs live in <a href="https://github.com/vanwayplus/open_solved_jepa/tree/main/benchmarks" target="_blank" rel="noopener"><code>benchmarks/</code></a>.
+        The archived table covers 20-shot and 10-shot V0 runs and uncited reference values. Stored planner means are <code>32.7–35.5 ms</code> for the 20-shot modes and <code>3.7–4.1 ms</code> for the 10-shot Platonic run. The old <code>1.83 ms</code> and <code>0.48 ms</code> claims had no generating script and no CUDA Graph path exists in <code>src/</code>. The JSON files are in <a href="https://github.com/vanwayplus/open_solved_jepa/tree/main/benchmarks" target="_blank" rel="noopener"><code>benchmarks/</code></a>; run <code>python scripts/verify_claims.py</code> to check archived arithmetic and local links.
       </p>
       <p class="section-lead lang-zh">
-        本复现严格对齐原帖的轻量级规格（<code>15.29M</code> 可训练参数 / 单步 <code>1.83 ms</code>，CUDA Graph <code>0.48 ms</code>），并在官方全部 4 个 <code>LIBERO</code> 套件（含 <strong>20-shot</strong> 与 <strong>10-shot 少样本</strong>）上与学术界已发表 Baseline 同台对比。全部可复现 JSON 位于 <a href="https://github.com/vanwayplus/open_solved_jepa/tree/main/benchmarks" target="_blank" rel="noopener"><code>benchmarks/</code></a>。
+        归档表包含 20-shot 和 10-shot 的 V0 结果，以及没有引用来源的参考数字。归档的规划耗时：20-shot 各模式为 <code>32.7–35.5 毫秒</code>，10-shot Platonic 为 <code>3.7–4.1 毫秒</code>。旧的 <code>1.83 毫秒</code> 和 <code>0.48 毫秒</code> 没有生成脚本，<code>src/</code> 中也不存在 CUDA Graph 实现。JSON 位于 <a href="https://github.com/vanwayplus/open_solved_jepa/tree/main/benchmarks" target="_blank" rel="noopener"><code>benchmarks/</code></a>；在仓库根目录运行 <code>python scripts/verify_claims.py</code> 可检查归档算术与本地链接。
       </p>
 
       <div class="table-wrap">
@@ -788,12 +804,12 @@
             <tr>
               <td><strong>Parameters</strong></td>
               <td class="num">~18M</td>
-              <td class="num win">15.29M <span style="font-weight:400;color:var(--text-muted);">(10.28M active at inference)</span></td>
+              <td class="num win">15.29M <span style="font-weight:400;color:var(--text-muted);">(gradient-receiving; 10.28M inference-executed; static audit, no tracked counter)</span></td>
             </tr>
             <tr>
-              <td><strong>Closed-Loop Latency (H200)</strong></td>
+              <td><strong>Planner latency (saved)</strong></td>
               <td class="num">~2 ms (~500 Hz)</td>
-              <td class="num win">1.83 ms eager (545 Hz) · 0.48 ms CUDA Graph</td>
+              <td class="num win">32.7–35.5 ms (20-shot) · 3.7–4.1 ms (10-shot Platonic)</td>
             </tr>
             <tr>
               <td><strong>Visual Backbone</strong></td>
@@ -803,7 +819,7 @@
             <tr>
               <td><strong>Language Alignment</strong></td>
               <td class="num"><code>siglip_cka_delta_hybrid</code> (<code>val_cos ≈ 0.73</code>)</td>
-              <td class="num win"><code>val_cos = 0.738</code> · <code>CKA = 0.723</code> · <code>R@1 = 91.9%</code></td>
+              <td class="num win"><code>val_cos = 0.738</code> · <code>CKA = 0.723</code> · 10-way <code>R@1 = 91.9%</code></td>
             </tr>
             <tr>
               <td><strong>Action Head</strong></td>
@@ -889,7 +905,7 @@
               <td><strong><code>V0</code> · Platonic INTACT (20-shot)</strong></td>
               <td class="num">20</td>
               <td class="num">15.29M</td>
-              <td class="num win">1.83 ms</td>
+              <td class="num win">~34.4 ms</td>
               <td class="num win">63.3%</td>
               <td class="num win">73.3%</td>
               <td class="num">53.3%</td>
@@ -900,7 +916,7 @@
               <td><strong><code>V0</code> · Platonic INTACT (10-shot)</strong></td>
               <td class="num">10</td>
               <td class="num">15.29M</td>
-              <td class="num win">1.83 ms</td>
+              <td class="num win">3.9 ms</td>
               <td class="num win">70.0%</td>
               <td class="num win">73.3%</td>
               <td class="num win">66.7%</td>
@@ -913,14 +929,14 @@
 
       <div class="verdict-box" style="margin-top:1.1rem;">
         <div class="verdict-title">
-          <span class="lang-en">Forensic Finding · Why Did 10-Shot (<code>57.5%</code>) Outperform 20-Shot (<code>51.7%</code>)?</span>
-          <span class="lang-zh">诊断发现 · 为什么 10-shot（<code>57.5%</code>）反而高过 20-shot（<code>51.7%</code>）？</span>
+          <span class="lang-en">Unverified Hypothesis · Why Did 10-Shot (<code>57.5%</code>) Outperform 20-Shot (<code>51.7%</code>)?</span>
+          <span class="lang-zh">未验证假设 · 为什么 10-shot（<code>57.5%</code>）反而高过 20-shot（<code>51.7%</code>）？</span>
         </div>
         <div class="lang-en">
-          Inspecting both saved checkpoints (<a href="https://github.com/vanwayplus/open_solved_jepa/blob/main/benchmarks/01_libero_40/shot_ablation_bn_forensics.json" target="_blank" rel="noopener"><code>shot_ablation_bn_forensics.json</code></a>) uncovers a subtle multi-task instability in official <code>SADL</code>'s <code>BatchNorm1d</code> projector: both runs trained for the same fixed <code>2,200</code> steps (<code>2×</code> more epochs for 10-shot). Under 40-task heterogeneity (800 demos), 1 of 256 channels spiked <strong><code>10×</code></strong> in <code>running_var</code> (<code>0.243</code> vs median <code>0.024</code>) near step 2,000 when cosine LR was nearly zero—collapsing eval feature effective rank from <code>38.3</code> to <strong><code>2.11</code></strong> and diluting temporal \(\Delta z\) energy by <strong><code>9.8×</code></strong>. Across individual tasks, 20-shot still won slightly more tasks (<code>11</code> vs <code>10</code>, <code>19</code> tied). Swapping <code>BatchNorm1d</code> for <code>LayerNorm</code> / EMA weights prevents this late-training spike.
+          The archived runs have <strong>69/120</strong> successes at 10-shot and <strong>62/120</strong> at 20-shot. The 10-shot run wins 10 tasks, the 20-shot run wins 11, and 19 tie. The summary file <a href="https://github.com/vanwayplus/open_solved_jepa/blob/main/benchmarks/01_libero_40/shot_ablation_bn_forensics.json" target="_blank" rel="noopener"><code>shot_ablation_bn_forensics.json</code></a> attributes the gap to a BatchNorm1d running-variance spike. It stores one summary per budget and contains no per-channel history, intervention, repeat seeds, logs, or checkpoints. The BatchNorm cause and the proposed LayerNorm or EMA fix remain untested hypotheses.
         </div>
         <div class="lang-zh">
-          拆解两个已保存权重的奇异值与 BN 统计量（<a href="https://github.com/vanwayplus/open_solved_jepa/blob/main/benchmarks/01_libero_40/shot_ablation_bn_forensics.json" target="_blank" rel="noopener"><code>shot_ablation_bn_forensics.json</code></a>），发现真凶是官方 <code>SADL</code> 投影头里的 <code>BatchNorm1d</code> 在 40 任务多场景混训下的末期尖峰：两次训练均固定 <code>2,200</code> 步（10-shot 多刷了一倍 Epoch），20-shot 在第 2,000 步学习率几乎归零时，某 1 个通道的 <code>running_var</code> 飙升至中位数的 <strong><code>10</code> 倍</strong>（<code>0.243</code> vs <code>0.024</code>），切到 <code>eval()</code> 后把特征有效秩压成 <strong><code>2.11</code></strong>（10-shot 为 <code>38.3</code>）、帧间 \(\Delta z\) 信号能量稀释 <strong><code>9.8</code> 倍</strong>。按 40 个单任务逐项统计，其实 20-shot 胜 <code>11</code> 项、10-shot 胜 <code>10</code> 项（打平 <code>19</code> 项）。工程上把 <code>BatchNorm1d</code> 换成 <code>LayerNorm</code> 或加 EMA 即可根治。
+          归档运行中，10-shot 成功 <strong>69/120</strong>，20-shot 成功 <strong>62/120</strong>。10-shot 赢 10 个任务，20-shot 赢 11 个任务，19 个打平。摘要文件 <a href="https://github.com/vanwayplus/open_solved_jepa/blob/main/benchmarks/01_libero_40/shot_ablation_bn_forensics.json" target="_blank" rel="noopener"><code>shot_ablation_bn_forensics.json</code></a> 把差距归因于 BatchNorm1d 的方差尖峰，但它每个预算只有一份摘要，没有逐通道历史、干预实验、重复种子、日志或权重。BatchNorm 原因以及改用 LayerNorm 或 EMA 能根治的说法都还是未验证假设。
         </div>
       </div>
     </section>
@@ -932,17 +948,17 @@
         <span class="lang-zh">1. 他到底做了个啥？（为什么 \(\Delta z\) 才是真秘诀）</span>
       </h2>
       <p class="section-lead lang-en">
-        Why does naive text-to-state alignment break action world models? In frozen <code>SigLIP</code> (<code>google/siglip-base-patch16-224</code>), antonym instructions like <code>"open the drawer"</code> and <code>"close the drawer"</code> share <strong><code>+0.953</code> cosine similarity</strong> because over 95% of sentence embedding energy comes from static nouns.
+        The project starts from the premise that naive text-to-state alignment breaks action world models. In frozen <code>SigLIP</code> (<code>google/siglip-base-patch16-224</code>), the narrative says antonym instructions like <code>"open the drawer"</code> and <code>"close the drawer"</code> share <strong><code>+0.953</code> cosine similarity</strong> because over 95% of sentence embedding energy comes from static nouns. No shipped probe computes those two values.
       </p>
       <p class="section-lead lang-zh">
-        为什么直接把文本跟世界模型的“静态画面特征 \(z_t\)”对齐会翻车？因为像 <code>SigLIP</code> 这类图文对比模型天生是认物体的：<code>"open the drawer"</code> 和 <code>"close the drawer"</code> 的原始余弦相似度高达 <strong><code>+0.953</code></strong>（95% 的能量都在“抽屉”这个名词上）。硬拉静态帧不仅会把多物体空间几何拉坍塌（<code>LIBERO-Object</code> 仅 <code>6.7%</code>），反义动作更是完全分不清（反转率 <code>0%</code>）。
+        原始叙述认为，直接把文本跟世界模型的“静态画面特征 \(z_t\)”对齐会出问题：像 <code>SigLIP</code> 这类图文对比模型偏向物体，<code>"open the drawer"</code> 和 <code>"close the drawer"</code> 的原始余弦相似度据称高达 <strong><code>+0.953</code></strong>（95% 的能量在“抽屉”这个名词上）。仓库没有提供计算这两个数值的探针。
       </p>
 
       <div class="figure-card">
         <img src="assets/00_architecture_alignment.png" alt="Architecture and Tangent-Space Alignment Diagram" onclick="openLightbox(this.src)" />
         <div class="figcaption">
-          <span class="lang-en">Figure 2 — (a) Why static alignment collapses vs. tangent-space \(\Delta z_t\) grounding; (b) <code>Platonic INTACT</code> pipeline aligning decomposed <code>SigLIP</code> fibers to \(\Delta z_t\) for ~2 ms zero-search control.</span>
-          <span class="lang-zh">图 2 — (a) 静态对齐坍塌 vs. 切空间 \(\Delta z_t\) 对齐几何直觉；(b) <code>Platonic INTACT</code> 架构流图：正交拆解 <code>SigLIP</code> 对齐到物理变化量 \(\Delta z_t\)，实现 ~2 ms 免搜索闭环控制。</span>
+          <span class="lang-en">Figure 2 — (a) Proposed reason static alignment fails vs. tangent-space \(\Delta z_t\) grounding; (b) <code>Platonic INTACT</code> pipeline aligning decomposed <code>SigLIP</code> fibers to a predicted latent displacement for direct action-chunk prediction.</span>
+          <span class="lang-zh">图 2 — (a) 关于静态对齐为何失效的设想与切空间 \(\Delta z_t\) 对齐对比；(b) <code>Platonic INTACT</code> 架构流图：把拆解的 <code>SigLIP</code> 特征对齐到预测的潜变量位移，再直接预测动作块。</span>
         </div>
       </div>
 
@@ -972,14 +988,14 @@
         </div>
 
         <div class="arch-step">
-          <div class="arch-step-num">Step 03 · 2 ms Zero-Search Actor</div>
+          <div class="arch-step-num">Step 03 · Zero-Search Action Head</div>
           <h4 class="lang-en">Align in \(T_{z_t}\mathcal{M}_z\) &amp; Emit Motor Chunks</h4>
-          <h4 class="lang-zh">切空间 CKA 对齐 + 2ms 免搜索直出动作</h4>
+          <h4 class="lang-zh">切空间 CKA 对齐 + 免搜索直出动作块</h4>
           <p class="lang-en">
             Map language into \(\Delta z_t\) with <code>CKA + Cosine + Norm + PairDelta</code>, then feed \(\hat{m}_t\) directly into the 4-slot <code>IntentActionActor</code> \(G([z_t, \hat{m}_t, z_t \odot \hat{m}_t, A(a_{t-1})])\) without CEM planning.
           </p>
           <p class="lang-zh">
-            用 <code>CKA + Cosine</code> 把文本映射出的切向量 \(\hat{m}_t\) 对齐到真实 \(\Delta z_t\)：方向管干啥、长度管快慢、正负管反转，直喂 4 槽位 <code>IntentActionActor</code> 在 <code>~1.8 ms</code> 内输出 7-DoF 电机动作块。
+            用 <code>CKA + Cosine</code> 把文本映射出的切向量 \(\hat{m}_t\) 对齐到真实 \(\Delta z_t\)，再输入 4 槽位 <code>IntentActionActor</code> 输出 5×7 动作块。归档规划耗时约为 34.4 毫秒（20-shot）和 3.9 毫秒（10-shot），不是约 2 毫秒。
           </p>
         </div>
       </div>
@@ -1007,16 +1023,16 @@
         <div class="demo-card">
           <div class="demo-header">
             <h3 style="margin:0;">
-              <span class="lang-en">Demo 1 · Pixel-Identical Starting Room (<code>L1 = 0.000</code>) → 3 Divergent 3D Trajectories</span>
-              <span class="lang-zh">Demo 1 · 同一房间像素 100% 相同起点（<code>L1 = 0.000</code>）→ 纯靠 3 句英文走出 3 条轨迹</span>
+              <span class="lang-en">Demo 1 · Same-Room Branching (Two of Three Archived Runs Succeed)</span>
+              <span class="lang-zh">Demo 1 · 同一房间三分支（归档记录中两条成功、一条失败）</span>
             </h3>
-            <span class="badge">LIBERO-Goal · R@1 = 100.0%</span>
+            <span class="badge">2 successes · 1 failure</span>
           </div>
           <p class="lang-en" style="margin:0.2rem 0 0.4rem;color:var(--text-muted);font-size:0.92rem;">
-            From the exact same <code>demo_20/states[0]</code> initial frame: <strong>Left</strong> (<code>"put the bowl on the stove"</code>) places the black bowl onto the burner in 95 ticks; <strong>Center</strong> (<code>"turn on the stove"</code>) completely ignores the center bowl and reaches for the top-right stove knob; <strong>Right</strong> (<code>"put the bowl on the plate"</code>) places the bowl onto the front ceramic plate in 84 ticks.
+            From the same recorded initial state, <code>"put the bowl on the stove"</code> succeeds in 95 ticks and <code>"put the bowl on the plate"</code> succeeds in 84. The middle prompt, <code>"turn on the stove"</code>, records failure after 220 ticks. The GIF is a qualitative recording, and the archived JSON has no per-tick trace to show why that branch failed.
           </p>
           <p class="lang-zh" style="margin:0.2rem 0 0.4rem;color:var(--text-muted);font-size:0.92rem;">
-            从完全相同的初始物理状态出发：<strong>左屏</strong>（<code>"put the bowl on the stove"</code>）95 步抓起黑碗放上灶台；<strong>中屏</strong>（<code>"turn on the stove"</code>）完全无视眼前的黑碗，径直伸向右上角旋钮开火；<strong>右屏</strong>（<code>"put the bowl on the plate"</code>）84 步抓碗稳稳放进前方的白盘子。
+            从相同的已记录初始状态出发，<code>"put the bowl on the stove"</code> 用 95 步成功，<code>"put the bowl on the plate"</code> 用 84 步成功。中间提示 <code>"turn on the stove"</code> 在 220 步后记录为失败。GIF 是定性记录，归档 JSON 没有逐帧轨迹，不能说明该分支为何失败。
           </p>
           <img src="assets/03_demo1_same_room_3_fates.gif" alt="Demo 1 Same Room 3 Fates" onclick="openLightbox(this.src)" />
         </div>
@@ -1025,16 +1041,16 @@
         <div class="demo-card">
           <div class="demo-header">
             <h3 style="margin:0;">
-              <span class="lang-en">Demo 2 · Zero-Shot Unseen Conversational Adverb Speed Control (<code>4.39×</code> Scaling)</span>
-              <span class="lang-zh">Demo 2 · 零样本未见口语副词连续调速（速度拉开 <code>4.39</code> 倍）</span>
+              <span class="lang-en">Demo 2 · Single-Task Adverb Demo (Only the Fastest Run Succeeds)</span>
+              <span class="lang-zh">Demo 2 · 单任务副词演示（只有最快的一条成功）</span>
             </h3>
             <span class="badge">2.04 → 3.57 → 8.95 cm/s</span>
           </div>
           <p class="lang-en" style="margin:0.2rem 0 0.4rem;color:var(--text-muted);font-size:0.92rem;">
-            Trained only on multi-stride transitions (\(\tau \in \{2,5,8\}\)), 100% unseen conversational prompts modulate \(\|\hat{m}_t\|\) continuously: <code>"carefully and gently..."</code> moves at <strong>2.04 cm/s</strong> (jerk <code>0.0717</code>), <code>"steadily, not too slow..."</code> at <strong>3.57 cm/s</strong>, and <code>"hurry, rapidly..."</code> surges to <strong>8.95 cm/s</strong>, opening the drawer in 122 ticks.
+            Three prompts on one task record mean speeds of <strong>2.04</strong>, <strong>3.57</strong>, and <strong>8.95 cm/s</strong>. The slow and steady runs both hit the 340-tick limit and fail. Only the fastest run succeeds, at 122 ticks. The 4.39× ratio therefore compares unequal horizons and outcomes. A separate systematic check over 160 prompt comparisons reports <strong>16.25%</strong> scaling accuracy and a mean fast/slow motor ratio of <strong>0.997</strong>.
           </p>
           <p class="lang-zh" style="margin:0.2rem 0 0.4rem;color:var(--text-muted);font-size:0.92rem;">
-            训练时仅见过跨帧步长采样（\(\tau \in \{2,5,8\}\)），测试时输入完全没见过的口语催促/轻拿轻放指令，切向量模长 \(\|\hat{m}_t\|\) 自动连续缩放：<code>carefully and gently</code> 均速 <strong>2.04 cm/s</strong>（最平滑），<code>steadily</code> <strong>3.57 cm/s</strong>，<code>hurry, rapidly</code> 飙升至 <strong>8.95 cm/s</strong> 并率先拉开抽屉。
+            单任务三条提示的平均速度为 <strong>2.04</strong>、<strong>3.57</strong> 和 <strong>8.95 cm/s</strong>。慢速和常速都在 340 步触顶失败，只有最快的一条在 122 步成功。4.39 倍因此跨越了不同回合长度和结果。另一项 160 次提示比较的系统性检查报告缩放准确率 <strong>16.25%</strong>，快速/慢速平均电机速度比 <strong>0.997</strong>。
           </p>
           <img src="assets/04_demo2_voice_speed_control.gif" alt="Demo 2 Unseen Adverb Speed Control" onclick="openLightbox(this.src)" />
         </div>
@@ -1044,16 +1060,16 @@
           <div>
             <div class="demo-header">
               <h3 style="margin:0;">
-                <span class="lang-en">Demo 3 · In-Flight Counterfactual Motor Reversal</span>
-                <span class="lang-zh">Demo 3 · 运动途中实时切反义词当场掉头</span>
+                <span class="lang-en">Demo 3 · Prompt-Switch Illustration (No Post-Switch Success Check)</span>
+                <span class="lang-zh">Demo 3 · 中途换提示演示（没有切换后的成功检查）</span>
               </h3>
-              <span class="badge">Push → Unseen Pull Back</span>
+              <span class="badge">Displacement dot = -0.00962</span>
             </div>
             <p class="lang-en" style="color:var(--text-muted);font-size:0.93rem;">
-              Halfway through <code>"push the plate to the front of the stove"</code> (forward displacement <code>+0.213 m</code>), switching live at tick 106 to the <strong>unseen</strong> counterfactual prompt <code>"pull the plate back from the stove"</code> flips \(v_{\mathrm{dir}} \to -v_{\mathrm{dir}}\) and immediately reverses Y-axis end-effector velocity (<code>-0.122 m</code>).
+              The script switches from <code>"push the plate to the front of the stove"</code> to <code>"pull the plate back from the stove"</code> when the task reports success or at tick 105. It records no post-switch task success. The stored forward and reversal displacement vectors have dot product <code>-0.00962</code>, close to orthogonal. This is an illustration, not evidence of a successful live reversal.
             </p>
             <p class="lang-zh" style="color:var(--text-muted);font-size:0.93rem;">
-              机械臂正在执行 <code>"push the plate..."</code> 向前推盘子（前移 <code>+0.213 m</code>），在第 106 步实时切换为训练集从未出现过的反事实指令 <code>"pull the plate back from the stove"</code>，奇对称极性纤维立刻翻转切向量符号，机械臂当场反向往回拉（<code>-0.122 m</code>）。
+              脚本在任务报告成功或第 105 步时，把提示从 <code>"push the plate..."</code> 切换为 <code>"pull the plate back from the stove"</code>，但没有记录切换后的任务成功。归档的前进与回退位移向量点积为 <code>-0.00962</code>，接近正交。这个演示不足以证明闭环反转成功。
             </p>
           </div>
           <img src="assets/05_demo3_counterfactual_reversal.gif" alt="Demo 3 Live Counterfactual Reversal" onclick="openLightbox(this.src)" />
@@ -1063,16 +1079,16 @@
         <div class="demo-card">
           <div class="demo-header">
             <h3 style="margin:0;">
-              <span class="lang-en">Demo 4 · Dual-Arm White-Table Red-Block Handoff: Mid-Air Yank Recovery vs. Clutter Collapse</span>
-              <span class="lang-zh">Demo 4 · 同款双臂白桌红块换手：半空被拽走能实时追抓，但多丢俩红块当场 <code>0%</code></span>
+              <span class="lang-en">Demo 4 · Bimanual Handoff (Three Aggregate Rates Only)</span>
+              <span class="lang-zh">Demo 4 · 双臂换手（只有三个聚合比率）</span>
             </h3>
             <span class="badge warn">Clean 40% · Yank 30% · Clutter 0.0%</span>
           </div>
           <p class="lang-en" style="margin:0.2rem 0 0.4rem;color:var(--text-muted);font-size:0.92rem;">
-            In our 3-camera 14-DoF bimanual handoff environment (trained on 28 demos): <strong>Left</strong> completes clean pick-handoff-place onto the blue pad; <strong>Center</strong> reactively chases a mid-air human yank perturbation thanks to <code>~2 ms</code> zero-search wrist-cam feedback; <strong>Right</strong> places 2 identical distractor red blocks on the white table—feature averaging immediately collapses success to <strong>0.0%</strong>.
+            The script trains a separate red-block policy and averages ten runs for each condition. The JSON stores only three rates: <strong>0.4</strong> clean, <strong>0.3</strong> perturbed, and <strong>0.0</strong> with duplicate blocks. The perturbation is a scripted pose displacement and hold, not a measured human contact. Success checks that the target is near the pad and the left arm is away. It does not verify a handoff, pad contact, or release. No seed rows, checkpoints, or logs are published, and feature averaging as the cause is untested.
           </p>
           <p class="lang-zh" style="margin:0.2rem 0 0.4rem;color:var(--text-muted);font-size:0.92rem;">
-            复现同款 3 相机（顶视 + 双腕部相机）14 自由度白桌红块双臂换手：<strong>左屏</strong>丝滑抓起红块空中换手放上蓝垫（<code>40%</code>）；<strong>中屏</strong>半空模拟人手把红块拽偏，靠 <code>~2 ms</code> 免搜索视觉反射确实能追着抓回来完成换手（<code>30%</code>）；<strong>右屏</strong>往白桌上多丢两个一模一样的干扰红块，纯视觉 SpatialSoftmax 瞬间平均坐标抓瞎，成功率直接归零（<strong>0.0%</strong>）。
+            脚本另训一个红块策略，并在三个条件下各对十次运行取平均。JSON 只有三个比率：干净条件 <strong>0.4</strong>，脚本扰动 <strong>0.3</strong>，重复红块 <strong>0.0</strong>。扰动是在固定时刻位移并保持物块姿态的脚本约束，不是测量到的人手接触。成功条件只检查目标靠近垫子且左臂离开，不验证换手、垫面接触或松手。仓库没有逐种子记录、权重或日志，“特征平均导致失败”的解释也未经验证。
           </p>
           <img src="assets/06_demo4_bimanual_handoff_and_limit.gif" alt="Demo 4 Bimanual Handoff and Clutter Limit" onclick="openLightbox(this.src)" />
         </div>
@@ -1086,10 +1102,10 @@
         <span class="lang-zh">3. 40 个 LIBERO 任务全面定量消融对比</span>
       </h2>
       <p class="section-lead lang-en">
-        All three models share the exact same <code>ResNet-18 + SpatialSoftmax</code> visual backbone, <code>SADL + SIGReg</code> anti-collapse regularizer, 4-slot <code>IntentActionActor</code>, batch size (128), and training budget (2,200 steps from scratch, 20 demos/task).
+        The three 20-shot entries share an encoder and action-head family, but they do not share one training recipe. <code>frame_align</code> uses SIGReg 0.015 and SADL 0.0, while <code>platonic_intact</code> uses 0.08 and 0.08. Their loss terms also differ. The ResNet-18 backbone is initialized from ImageNet weights, not trained from random weights. The 2.95× ratio is arithmetic across two recipes, not a one-factor ablation.
       </p>
       <p class="section-lead lang-zh">
-        三个对比模型共享完全相同的视觉骨干、<code>SADL + SIGReg</code> 防坍塌正则、4 槽位动作头、Batch Size（128）与训练步数（从头训 2,200 步，每任务 20 条演示），唯一变量是“目标意图如何接入”。
+        三个 20-shot 条目使用同类的视觉骨干和动作头，但训练配方并不相同。<code>frame_align</code> 的 SIGReg 权重是 0.015、SADL 权重是 0.0，而 <code>platonic_intact</code> 两者都是 0.08，损失项也不同。ResNet-18 骨干从 ImageNet 预训练权重初始化，不是随机初始化。2.95 倍是两套配方归档分数的算术比，不是单变量消融。
       </p>
 
       <div class="figure-card">
@@ -1103,8 +1119,8 @@
       <div class="figure-card">
         <img src="assets/02_three_panel_benchmark.png" alt="3-Panel Quantitative Benchmark" onclick="openLightbox(this.src)" />
         <div class="figcaption">
-          <span class="lang-en">Figure 2 — Three-panel benchmark: (A) Held-out physical tangent alignment &amp; retrieval, (B) 40-task 3D MuJoCo closed-loop success rates across all 4 LIBERO suites, (C) 180-pair identical-image zero-shot motor reversal.</span>
-          <span class="lang-zh">图 2 — 三联定量复现图：(A) 未见轨迹切空间对齐度与零捷径检索，(B) 四大 LIBERO 套件 40 任务 3D 闭环成功率，(C) 180 组同画面反义指令零样本电机动作反转率。</span>
+          <span class="lang-en">Figure 2 — Archived three-panel benchmark: (A) validation tangent alignment and retrieval, (B) 40-task LIBERO closed-loop success rates from stored aggregates, (C) reversal rates from 180 selected offline state probes. The cover card also hardcodes some labels and speed bars.</span>
+          <span class="lang-zh">图 2 — 归档三联图：(A) 验证集切向量对齐与检索；(B) 40 个 LIBERO 任务的归档闭环成功率；(C) 180 个选定离线状态探针的反转率。总览卡还硬编码了部分标签和速度条。</span>
         </div>
       </div>
 
@@ -1141,7 +1157,7 @@
               <td><strong>LIBERO-10</strong> (10 long-horizon 2-subgoal tasks)</td>
               <td class="num">16.7%</td>
               <td class="num fail">6.7%</td>
-              <td class="num fail">16.7% (memoryless)</td>
+              <td class="num fail">16.7% (archived score)</td>
             </tr>
             <tr class="highlight-row">
               <td><strong>40-Task Macro Closed-Loop SR</strong> (360 rollouts)</td>
@@ -1150,25 +1166,25 @@
               <td class="num win">51.7% (2.95×)</td>
             </tr>
             <tr>
-              <td>Held-Out Physical Tangent Cosine (<code>val_cos</code>)</td>
+              <td>Validation Tangent Cosine (<code>val_cos</code>)</td>
               <td class="num">0.393</td>
               <td class="num">0.274</td>
               <td class="num win">0.738 (ref: 0.73)</td>
             </tr>
             <tr>
-              <td>Held-Out Physical Tangent <code>Linear CKA</code></td>
+              <td>Validation Tangent <code>Linear CKA</code></td>
               <td class="num">0.279</td>
               <td class="num">0.237</td>
-              <td class="num win">0.723 (peak 0.784)</td>
+              <td class="num win">0.723</td>
             </tr>
             <tr>
-              <td><code>LIBERO-Goal</code> Zero-Shortcut Text Retrieval <code>R@1</code></td>
+              <td><code>LIBERO-Goal</code> Within-Suite 10-Way Instruction <code>R@1</code></td>
               <td class="num">—</td>
               <td class="num">95.0%</td>
               <td class="num win">100.0%</td>
             </tr>
             <tr>
-              <td>Zero-Shot Counterfactual Motor Reversal (180 pairs)</td>
+              <td>Offline Predicted-Action Reversal (180 selected states; includes training candidates)</td>
               <td class="num">—</td>
               <td class="num fail">0.0% (cos +0.999)</td>
               <td class="num win">66.7% (83.3% latent)</td>
@@ -1178,8 +1194,8 @@
       </div>
 
       <h3>
-        <span class="lang-en">Per-Category Zero-Shot Motor Reversal Breakdown (Identical Image, Opposite Verb)</span>
-        <span class="lang-zh">同画面反义词零样本电机反转细分（5 类成功，1 类词轴漂移直接 0%）</span>
+        <span class="lang-en">Per-Category Offline Predicted-Action Reversal (30 selected states per category)</span>
+        <span class="lang-zh">各类离线预测动作反转率（每类 30 个选定状态）</span>
       </h3>
       <div class="bar-list">
         <div>
@@ -1195,15 +1211,15 @@
           <div class="bar-track"><div class="bar-fill" style="width:86.7%"></div></div>
         </div>
         <div>
-          <div class="bar-item-top"><span><code>Turn On</code> ↔ <code>Turn Off</code></span><strong>63.3% (cos -0.131)</strong></div>
-          <div class="bar-track"><div class="bar-fill" style="width:63.3%"></div></div>
-        </div>
-        <div>
-          <div class="bar-item-top"><span><code>Move Left</code> ↔ <code>Move Right</code></span><strong>53.3% (cos -0.056)</strong></div>
+          <div class="bar-item-top"><span><code>Turn On</code> ↔ <code>Turn Off</code></span><strong>53.3% (cos -0.544)</strong></div>
           <div class="bar-track"><div class="bar-fill" style="width:53.3%"></div></div>
         </div>
         <div>
-          <div class="bar-item-top"><span><code>Open</code> ↔ <code>Close</code> (middle drawer drift)</span><strong class="fail">0.0% (cos +0.431)</strong></div>
+          <div class="bar-item-top"><span><code>Move Left</code> ↔ <code>Move Right</code></span><strong>63.3% (cos -0.237)</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:63.3%"></div></div>
+        </div>
+        <div>
+          <div class="bar-item-top"><span><code>Open</code> ↔ <code>Close</code> (middle drawer)</span><strong class="fail">0.0% (cos +0.979)</strong></div>
           <div class="bar-track"><div class="bar-fill zero"></div></div>
         </div>
       </div>
@@ -1216,60 +1232,60 @@
         <span class="lang-zh">4. 三个绕不开的结构性硬伤，以及这条路能 Scale 吗？</span>
       </h2>
       <p class="section-lead lang-en">
-        Our stress tests show clearly why claiming <em>“JEPA is solved / no longer a black box”</em> overstates what a local tangent morphism can do on its own.
+        The archived scores include a 16.7% LIBERO-10 result and a 0.0 rate for the duplicate-block bimanual condition. The explanations below are hypotheses. No shipped experiment adds memory, measures lexical-axis drift, or isolates feature averaging.
       </p>
       <p class="section-lead lang-zh">
-        把跑出来的失败案例摊开看，就能明白为什么说 <em>“彻底解决 JEPA / 告别黑盒”</em> 属于典型的学术概念通胀：
+        归档分数记录了 LIBERO-10 的 16.7% 和双臂重复红块条件的 0.0。下面的解释都是假设。仓库没有补上记忆、测量词轴漂移，也没有分离特征平均影响的实验。
       </p>
 
       <div class="limit-grid">
         <div class="limit-card">
-          <div class="limit-tag">Bottleneck 01 · 16.7% SR</div>
-          <h4 class="lang-en">Memoryless Markov Vector Field</h4>
-          <h4 class="lang-zh">没有任务记忆（长程连招暴跌）</h4>
+          <div class="limit-tag">Observed 16.7% · LIBERO-10</div>
+          <h4 class="lang-en">Limited task memory (hypothesis)</h4>
+          <h4 class="lang-zh">任务记忆有限（假设）</h4>
           <p class="lang-en">
-            \(\hat{m}_t(z_t, u)\) depends only on the current frame \(z_t\) and previous action \(a_{t-1}\). On two-stage <code>LIBERO-10</code> tasks (<em>“put BOTH soup and sauce in the basket”</em>), mid-episode states alias once subgoal 1 finishes, dropping SR from <code>73.3%</code> to <code>16.7%</code>.
+            The deployed policy sees the current frame and previous action chunk, and it does not call the predictor. The archive records <code>73.3%</code> for LIBERO-Object and <code>16.7%</code> for LIBERO-10. No intervention adds memory or links that gap to the memoryless path.
           </p>
           <p class="lang-zh">
-            \(\hat{m}_t(z_t, u)\) 只看当前帧算下一步。单步任务能干到 <code>73.3%</code>，但一上两步长程任务 <code>LIBERO-10</code>（先放 A 再放 B），放完第一个物体后状态混淆，成功率直接暴跌到 <code>16.7%</code>。
+            部署时策略只看当前帧和上一步动作块，不调用预测器。归档分数里 LIBERO-Object 是 <code>73.3%</code>，LIBERO-10 是 <code>16.7%</code>。仓库没有加入任务记忆的实验，不能把这个差距归因于无记忆路径。
           </p>
         </div>
 
         <div class="limit-card">
-          <div class="limit-tag">Bottleneck 02 · 0.0% Clutter SR</div>
-          <h4 class="lang-en">White-Table Servoing ≠ Grounding</h4>
-          <h4 class="lang-zh">“纯白桌单红块”魔术（抗干扰 0%）</h4>
+          <div class="limit-tag">Observed 0.0% · Clutter condition</div>
+          <h4 class="lang-en">Bimanual result under distractors</h4>
+          <h4 class="lang-zh">双臂干扰条件下的归档结果</h4>
           <p class="lang-en">
-            The viral bimanual handoff relies on single-task <code>~2 ms</code> pure-visual reflex without pretrained VLM grounding. Adding just two identical red distractor blocks onto the white table drops success immediately from <code>40%</code> to <strong><code>0.0%</code></strong>.
+            A separate scripted bimanual policy averages ten runs per condition and stores only <code>0.4</code> clean, <code>0.3</code> perturbed, and <strong><code>0.0</code></strong> with duplicate red blocks. The perturbation is a pose constraint. Success does not verify a handoff or release. No per-seed rows or logs are published, and feature averaging as the cause was not measured.
           </p>
           <p class="lang-zh">
-            双臂空中追抓本质是不接语言的高频纯视觉条件反射。没有预训练 VLM 视觉底座做开放世界接地，往纯白桌上多丢两个一样的红块，特征一平均当场 <strong><code>0.0%</code></strong> 抓瞎。
+            另一个脚本化的双臂策略在每个条件下对十次运行取平均，只记录干净条件 <code>0.4</code>、扰动条件 <code>0.3</code>、重复红块条件 <strong><code>0.0</code></strong>。扰动是脚本姿态约束，成功检查不验证换手或松手。仓库没有逐种子记录或日志，也没有测量“特征平均导致失败”。
           </p>
         </div>
 
         <div class="limit-card">
-          <div class="limit-tag">Bottleneck 03 · 0.0% Open/Close</div>
-          <h4 class="lang-en">Lexical Axis Drift (Still a Black Box)</h4>
-          <h4 class="lang-zh">词向量轴漂移（底层照样是黑盒）</h4>
+          <div class="limit-tag">Observed 0.0% · Open/Close</div>
+          <h4 class="lang-en">Fitted lexical axes (not a learned encoder)</h4>
+          <h4 class="lang-zh">拟合的词轴（不是训练过的语言编码器）</h4>
           <p class="lang-en">
-            The ResNet encoder and Jacobian \(J_\psi\) remain standard black-box neural nets; only the polarity fiber is linear. Cross-noun drift on <code>"close the middle drawer"</code> in frozen <code>SigLIP</code> breaks sign inversion on <code>Open vs Close</code> (<code>0.0%</code>).
+            <code>W_lex</code> is fitted by ridge regression on labeled opposite-verb templates covering the tested pairs. The archived <code>Open/Close</code> result is <code>0</code> of <code>30</code> for both motor and latent reversal. The claimed lexical-drift cause was not measured, and the encoder and Jacobian remain neural networks.
           </p>
           <p class="lang-zh">
-            编码器和雅可比网络 \(J_\psi\) 依然是标准黑盒神经网络，仅最后极性纤维做了无偏置线性乘积。<code>SigLIP</code> 在 <code>middle drawer</code> 上词轴稍微一漂移，开关抽屉零样本反转率直接归零（<code>0.0%</code>）。
+            <code>W_lex</code> 用带标签的反义词模板做岭回归拟合，模板覆盖了测试用的词对。归档里 <code>Open/Close</code> 的电机反转和潜变量反转都是 <code>0/30</code>。所谓“词轴漂移”原因没有经过测量，编码器和雅可比网络也仍是神经网络。
           </p>
         </div>
       </div>
 
       <div class="scale-box">
         <h3 style="margin-top:0;">
-          <span class="lang-en">Scaling Verdict: Great Visuomotor “Cerebellum,” Not a Standalone “Brain”</span>
-          <span class="lang-zh">Scaling 展望：不该一棍子打死——它是极好的“2ms 运动小脑”，但缺大脑和记忆</span>
+          <span class="lang-en">Scaling ideas (untested)</span>
+          <span class="lang-zh">扩展方向（未验证）</span>
         </h3>
         <p class="lang-en" style="margin-bottom:0;">
-          Using \(\Delta z \in T_z\mathcal{M}_z\) rather than static \(z_t\) to bridge text and fast motor control is genuinely insightful. If scaled along two axes—<strong>(1) replacing the scratch ResNet-18 with a pretrained Video/VLM visual backbone</strong> to resolve multi-instance clutter grounding, and <strong>(2) conditioning \(J_\psi\) on a causal history state \(h_{0:t}\) (Transformer/SSM memory)</strong> to break the Markov bottleneck—this tangent-space INTACT head makes an ideal <strong>2 ms reactive cerebellum beneath a VLM planner</strong>.
+          Future tests could try a pretrained video or VLM encoder for cluttered scenes, or add a history state for multi-stage tasks. This repository has no experiment that shows either change fixes the failures. Its saved planner times are about <strong>34.4 ms</strong> for the 20-shot run and <strong>3.9 ms</strong> for the 10-shot run.
         </p>
         <p class="lang-zh" style="margin-bottom:0;">
-          抛开营销话术，<strong>“不污染底层物理 JEPA 表征，只拿变化量 \(\Delta z\) 当语言和电机之间的桥梁”本身是个很巧的好思路</strong>。单靠现在这个无记忆小网络肯定撑不起通用智能；但如果<strong>① 换上预训练视频/VLM 视觉底座</strong>解决多物体杂乱接地，<strong>② 给切向量场补上因果历史记忆 \(h_{0:t}\)</strong> 解决多步失忆，拿它当 VLM 大脑底下的 <strong>2ms 高频闭环运动小脑</strong>，其实非常有搞头。
+          后续实验可以尝试用预训练视频或 VLM 编码器处理杂乱场景，或加入历史状态处理多阶段任务。本仓库没有实验证明这两种改动能修复上述失败。归档的规划耗时约为 20-shot 的 <strong>34.4 毫秒</strong>和 10-shot 的 <strong>3.9 毫秒</strong>。
         </p>
       </div>
     </section>
@@ -1277,22 +1293,22 @@
     <!-- Section 5: Quick Start -->
     <section id="quickstart">
       <h2>
-        <span class="lang-en">5. Reproduce Everything in 5 Commands</span>
-        <span class="lang-zh">5. 五行命令完整复现</span>
+        <span class="lang-en">5. Original quick-start commands (not self-contained)</span>
+        <span class="lang-zh">5. 原始快速开始命令（不能单独完成复现）</span>
       </h2>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-<pre>git clone https://github.com/vanwayplus/open_solved_jepa.git &amp;&amp; cd open_solved_jepa
+<pre># The clone needs LIBERO, its HDF5 data, CUDA PyTorch, a pinned SADL checkout,
+# trained checkpoints, and the remaining requirements. These commands were not
+# run in the audit and are kept as reference for a prepared environment.
+python scripts/verify_claims.py
+
 pip install -r requirements.txt
 git clone https://github.com/zju3dv/SADL.git third_party/SADL
 
-# 1. Train all 3 comparison models across 40 LIBERO tasks (~18 min on 1x GPU)
 python src/train.py --modes visual_intact,frame_align,platonic_intact --steps 2200 --batch-size 128
-
-# 2. Offline retrieval R@1, 180-pair counterfactual reversal &amp; 3D MuJoCo closed-loop rollouts
-python src/eval_offline.py &amp;&amp; MUJOCO_GL=egl python src/eval_mujoco.py --episodes-per-task 3
-
-# 3. 3-camera 14-DoF bimanual red-block handoff + mid-air yank + clutter stress test
+python src/eval_offline.py
+MUJOCO_GL=egl python src/eval_mujoco.py --episodes-per-task 3
 MUJOCO_GL=egl python src/bimanual_handoff.py</pre>
       </div>
     </section>

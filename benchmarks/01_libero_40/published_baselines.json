@@ -1,6 +1,6 @@
 {
   "benchmark": "LIBERO-4-Suite (40 Tasks)",
-  "notes": "Published literature reference numbers on the 4 standard LIBERO suites (Spatial, Object, Goal, LIBERO-10/Long).",
+  "notes": "Uncited reference numbers carried from the original README. No paper citation, run protocol, seed, checkpoint, or hardware is recorded here; do not treat these as protocol-matched comparisons.",
   "models": [
     {
       "name": "OpenVLA-OFT",

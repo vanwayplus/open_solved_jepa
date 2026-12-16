@@ -1,6 +1,7 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "project": "open_solved_jepa",
+  "audit_status": "Archived author-reported aggregates. Not independently rerun. See docs/WHAT_THIS_REPO_DOES.md.",
   "spec_comparison": {
     "leaked_original_reference": {
       "status": "Unpublished (reconstructed from Dec 13, 2026 X post & prior SADL/INTACT-JEPA repos)",
@@ -14,9 +15,16 @@
       "code_dir": "src/",
       "params_trainable_m": 15.29,
       "params_inference_active_m": 10.28,
-      "isolated_gpu_latency_eager_ms": 1.83,
-      "isolated_gpu_latency_cudagraph_ms": 0.48,
-      "control_hz_eager": 545,
+      "params_note": "Static audit: 15.29M gradient-receiving and 10.28M inference-executed in platonic_intact. All parameters have requires_grad=True and the optimizer receives all of them; no tracked script reports these counts.",
+      "isolated_gpu_latency_eager_ms": null,
+      "isolated_gpu_latency_cudagraph_ms": null,
+      "control_hz_eager": null,
+      "planner_latency_ms": {
+        "v0_20shot_platonic_suite_mean": 34.38,
+        "v0_10shot_platonic_suite_mean": 3.89,
+        "measurement": "Archived mean_plan_latency_ms: act_direct plus CUDA synchronize every fifth step, excluding observation generation and env.step()."
+      },
+      "latency_note": "The former 1.83 ms, 0.48 ms, and 545 Hz fields had no generating script. No CUDA Graph path exists in src/.",
       "visual_backbone": "ResNet-18 + SpatialSoftmax (dual-cam + proprio)",
       "language_alignment": "Orthogonal SigLIP + Fiber-Linear Tangent Morphism (val_cos=0.738, CKA=0.723)",
       "action_head": "Official INTACT IntentActionActor (direct import from zju3dv/SADL, 4-slot MLP)"
@@ -24,7 +32,7 @@
   },
   "suites": {
     "01_libero_40_20shot": {
-      "protocol": "40 official LIBERO tasks, 20 train demos/task, 3 held-out MuJoCo rollouts/task (120 eps/model)",
+      "protocol": "40 official LIBERO tasks, 20 train demos/task, 3 rollouts/task on held-out demos of those same tasks (120 eps/model)",
       "reproduce_cmd": "python src/train.py --modes visual_intact,frame_align,platonic_intact --train-demos 20 --steps 2200 && MUJOCO_GL=egl python src/eval_mujoco.py --episodes-per-task 3",
       "visual_intact_oracle": {"spatial": 0.400, "object": 0.400, "goal": 0.567, "libero_10": 0.167, "macro_avg": 0.383},
       "frame_align_static": {"spatial": 0.367, "object": 0.067, "goal": 0.200, "libero_10": 0.067, "macro_avg": 0.175},
@@ -32,25 +40,31 @@
       "published_baselines_ref": "benchmarks/01_libero_40/published_baselines.json"
     },
     "01b_libero_40_10shot": {
-      "protocol": "40 official LIBERO tasks, ONLY 10 train demos/task (few-shot, same 2,200 steps = 2x epochs), 3 held-out MuJoCo rollouts/task (120 eps)",
+      "protocol": "40 official LIBERO tasks, 10 train demos/task (same 2,200 steps, twice as many draws per demo), 3 rollouts/task on held-out demos of those same tasks (120 eps)",
       "reproduce_cmd": "python src/train.py --modes platonic_intact --train-demos 10 --steps 2200 --out-dir ./runs_10shot && MUJOCO_GL=egl python src/eval_mujoco.py --runs-dir ./runs_10shot --episodes-per-task 3 --skip-demos",
       "v0_platonic_intact": {"spatial": 0.700, "object": 0.733, "goal": 0.667, "libero_10": 0.200, "macro_avg": 0.575},
       "bn_forensics_ref": "benchmarks/01_libero_40/shot_ablation_bn_forensics.json"
     },
     "02_unseen_language": {
+      "protocol": "Offline diagnostics on validation episodes. The reversal candidate pool adds the first 120 training episodes. Reversal measures predicted-action direction, not closed-loop success.",
       "reproduce_cmd": "python src/eval_offline.py",
       "v0_platonic_intact": {
         "val_cos": 0.738,
         "val_cka": 0.723,
         "r1_all_suites": 0.919,
         "r1_libero_goal": 1.000,
-        "motor_reversal_180_pairs": 0.667,
-        "latent_reversal_180_pairs": 0.833,
+        "motor_reversal_180_selected_states": 0.667,
+        "latent_reversal_180_selected_states": 0.833,
         "open_close_reversal": 0.000,
-        "live_unseen_adverb_speed_ratio": 4.39
+        "reversal_note": "Six categories of 30 selected state probes; lexical axes are fitted by ridge regression from labeled opposite-verb templates covering the tested pairs.",
+        "live_unseen_adverb_speed_ratio": 4.39,
+        "live_adverb_scope": "Single task, three prompts. Speeds are 2.04, 3.57, and 8.95 cm/s. Slow and steady fail at 340 ticks; only fast succeeds, at 122 ticks.",
+        "offline_adverb_scaling_accuracy": 0.1625,
+        "offline_fast_to_slow_motor_ratio": 0.99699
       }
     },
     "03_bimanual_stress_test": {
+      "protocol": "Separate scripted red-block task. The script averages ten runs per condition; the JSON stores only the three rates and no per-seed rows. Perturbation is a scripted pose constraint.",
       "reproduce_cmd": "MUJOCO_GL=egl python src/bimanual_handoff.py",
       "v0_bimanual_handoff": {
         "clean_white_table_sr": 0.40,
