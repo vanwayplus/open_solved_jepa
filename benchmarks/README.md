@@ -49,6 +49,8 @@ Every JSON in this directory is directly reproducible by a script in [`src/`](..
 | `Bidir Static Frame Align` *(Control)* | 6.2% | 56.2% | 43.8% | 0.0% | **26.6%** | 0.0% |
 | `One-Way Data Control` *(No Opposite Demos)* | 0.0% | 0.0% | 0.0% | 0.0% | **0.0%** | 0.0% |
 
+> **Metric scope (`BOTH_RIGHT_3D`)**: this is an **end-effector displacement-direction diagnostic**, not a manipulation-success / outcome metric. It checks only that the two displacement cosines against the ground-truth motion axes exceed `0.35`; contact, grip, and object outcome do not enter the score (see `src/bidirectional_emergent_reversal.py`, `closed_loop_both_right_3d`). A zero-GPU, reproducible text-only open-loop control ([`scripts/check_direction_control.py`](../scripts/check_direction_control.py)) saturates all four aligned pairs at `64/64` even at `1%` action scale (mean net travel `1.317–1.700 mm`), while shuffled supervision drops to `0/64`. Report `closed_loop_rev_rate` (`dc < 0`) alongside `BOTH_RIGHT_3D` and interpret the 75.0% macro as directional alignment rather than task completion — see issue #6.
+
 ### Suite 03 — Bimanual Handoff & Clutter Stress Test (`03_bimanual_stress_test/`)
 - [`bimanual_yank_clutter.json`](03_bimanual_stress_test/bimanual_yank_clutter.json) — 3-camera 14-DoF bimanual red-block handoff (`Clean 40%`, `Mid-Air Yank 30%`, `Duplicate Red Distractors 0.0%`, reproducible via `src/bimanual_handoff.py`)
 
